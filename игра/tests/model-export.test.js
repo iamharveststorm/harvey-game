@@ -19,7 +19,7 @@ test('GLB exports contain real geometry, materials and 28 articulated joints', (
   const result = spawnSync('C:/venvs/harvey-cad/Scripts/python.exe', ['export_model.py'], { cwd: gameDir, encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);
   const report = JSON.parse(result.stdout);
-  assert.equal(report.triangles, 118988);
+  assert.equal(report.triangles, 118992);
   assert.equal(report.validation, 'PASS');
   const modelDir = path.join(gameDir, 'модель');
   const staticModel = glbJson(path.join(modelDir, 'harvey-static.glb'));

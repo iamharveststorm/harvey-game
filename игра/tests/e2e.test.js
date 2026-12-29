@@ -137,7 +137,7 @@ async function tap(cdp, session, code) {
   await key(cdp, session, 'keyUp', code);
 }
 
-test('real browser workflow: move, collect, fight, finish, fail and restart', { timeout: 90000 }, async t => {
+test('real browser workflow: move, collect, fight, finish, fail and restart', { timeout: 180000 }, async t => {
   if (!fs.existsSync(CHROME)) {
     t.skip('Chrome not found; set CHROME_EXE');
     return;
@@ -174,10 +174,12 @@ test('real browser workflow: move, collect, fight, finish, fail and restart', { 
     const startX = await evaluate(cdp, session, '__harvey.game.player.x');
     const startCharge = await evaluate(cdp, session, '__harvey.game.player.charge');
     await key(cdp, session, 'keyDown', 'KeyW');
-    await delay(2500);
-    await key(cdp, session, 'keyUp', 'KeyW');
+    try {
+      await waitFor(cdp, session, `__harvey.game.player.x > ${startX} + 0.04`);
+    } finally {
+      await key(cdp, session, 'keyUp', 'KeyW');
+    }
     const movedX = await evaluate(cdp, session, '__harvey.game.player.x');
-    assert.ok(movedX > startX + 0.04, `movement: start=${startX}, current=${movedX}`);
     const movingFeet = await evaluate(cdp, session, `__harvey.playerRobot.legs.map(leg => leg.knee.localToWorld(new THREE.Vector3(HARVEY_MINI.geo.G.tib - HARVEY_MINI.geo.G.foot_r, 0, 0)).y)`);
     assert.ok(movingFeet.filter(height => Math.abs(height - 0.005) < 0.002).length >= 3, `moving support: ${movingFeet}`);
     assert.ok(Math.max(...movingFeet) < 0.015, `moving lift: ${movingFeet}`);

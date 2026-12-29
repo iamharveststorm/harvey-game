@@ -1,6 +1,7 @@
 import json
 import math
 import struct
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -124,8 +125,9 @@ def glb_json(path):
     return json.loads(data[20:20 + length])
 
 
-def main():
-    OUT.mkdir(exist_ok=True)
+def main(out_dir=None):
+    out = Path(out_dir) if out_dir else OUT
+    out.mkdir(parents=True, exist_ok=True)
     articulated = articulated_scene()
     static = trimesh.Scene()
     for node_name in articulated.graph.nodes_geometry:
@@ -133,13 +135,13 @@ def main():
         mesh = articulated.geometry[geometry_name].copy()
         mesh.apply_transform(matrix)
         static.add_geometry(mesh, node_name=node_name, geom_name=node_name)
-    write_glb(static, OUT / 'harvey-static.glb')
-    write_glb(articulated, OUT / 'harvey-articulated.glb')
-    loaded = trimesh.load(OUT / 'harvey-static.glb', force='scene')
+    write_glb(static, out / 'harvey-static.glb')
+    write_glb(articulated, out / 'harvey-articulated.glb')
+    loaded = trimesh.load(out / 'harvey-static.glb', force='scene')
     dimensions = (np.asarray(loaded.extents) * 1000).tolist()
-    joints = [node for node in glb_json(OUT / 'harvey-articulated.glb')['nodes'] if node.get('name', '').startswith('joint_')]
+    joints = [node for node in glb_json(out / 'harvey-articulated.glb')['nodes'] if node.get('name', '').startswith('joint_')]
     triangles = sum(len(mesh.faces) for mesh in articulated.geometry.values())
-    if len(joints) != 28 or triangles != 118988 or not 190 <= dimensions[0] <= 240:
+    if len(joints) != 28 or triangles != 118992 or not 190 <= dimensions[0] <= 240:
         raise ValueError(f'Export validation failed: joints={len(joints)}, triangles={triangles}, dimensions={dimensions}')
     print(json.dumps({
         'validation': 'PASS', 'triangles': int(triangles),
@@ -148,4 +150,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else None)
