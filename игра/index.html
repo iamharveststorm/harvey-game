@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171d1e">
+  <title>Харви: Остаточный сигнал</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="stage" aria-label="Игра Харви: Остаточный сигнал"></main>
+
+  <header class="identity">
+    <p class="chapter">Выживание в миниатюрном мире</p>
+    <h1>Харви: Остаточный сигнал</h1>
+    <p id="objective">Найди навигационный модуль и вернись на станцию</p>
+  </header>
+
+  <button id="pause" class="icon-button" type="button" aria-label="Пауза">Пауза</button>
+
+  <section class="vitals" aria-label="Состояние Харви">
+    <div class="readout">
+      <div class="readout-label"><span>Батарея</span><output id="charge">78%</output></div>
+      <div id="charge-track" class="track" role="progressbar" aria-label="Заряд батареи" aria-valuemin="0" aria-valuemax="100" aria-valuenow="78"><div id="charge-bar" class="fill charge"></div></div>
+    </div>
+    <div class="readout">
+      <div class="readout-label"><span>Корпус</span><output id="health">100%</output></div>
+      <div id="health-track" class="track" role="progressbar" aria-label="Состояние корпуса" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="health-bar" class="fill health"></div></div>
+    </div>
+    <div class="inventory"><span id="module">Модуль: не найден</span><span id="legs">Ноги: 100%</span><span id="metal">Металл: 0</span><span id="electronics">Электроника: 0</span><span id="cells">Элементы: 0</span></div>
+  </section>
+
+  <aside class="scale-note" aria-label="Параметры робота">
+    <span>Компакт мини</span>
+    <strong>22 см · 0,893 кг</strong>
+    <span id="save-status">Локальное сохранение</span>
+  </aside>
+
+  <p id="prompt" class="prompt" role="status"></p>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <section class="controls-help" aria-label="Управление">
+    <span><kbd>W</kbd><kbd>S</kbd> движение</span>
+    <span><kbd>A</kbd><kbd>D</kbd> поворот</span>
+    <span><kbd>E</kbd> действие</span>
+    <span><kbd>Space</kbd> клешня</span>
+    <span><kbd>F</kbd> верстак</span>
+    <span>мышь — камера</span>
+  </section>
+
+  <section class="touch-controls" aria-label="Сенсорное управление">
+    <div class="touch-move">
+      <button type="button" data-control="forward" aria-label="Вперёд">↑</button>
+      <button type="button" data-control="left" aria-label="Повернуть влево">←</button>
+      <button type="button" data-control="back" aria-label="Назад">↓</button>
+      <button type="button" data-control="right" aria-label="Повернуть вправо">→</button>
+    </div>
+    <div class="touch-actions">
+      <button type="button" data-control="interact">Действие</button>
+      <button type="button" data-control="attack">Удар</button>
+      <button type="button" id="workbench-control">Верстак</button>
+    </div>
+  </section>
+
+  <dialog id="screen" aria-labelledby="screen-title" aria-describedby="screen-text">
+    <div class="dialog-mark" aria-hidden="true">H–01</div>
+    <p class="chapter" id="screen-kicker">Первый контакт</p>
+    <h2 id="screen-title">Сигнал ещё не исчез</h2>
+    <p id="screen-text">Ты просыпаешься у разряженной станции. В разрушенной мастерской остался навигационный модуль — возможно, в нём сохранился след хозяина.</p>
+    <p id="screen-detail" class="dialog-detail">Найди батарею и модуль. Остерегайся краба с красными глазами. Возвращайся к бирюзовому маяку станции.</p>
+    <div class="dialog-actions">
+      <button id="primary" type="button">Начать выживание</button>
+      <button id="restart" type="button" class="secondary" hidden>Начать заново</button>
+    </div>
+    <p class="dialog-foot">Реальная геометрия CAD · 28 суставов · масштаб 1:1</p>
+  </dialog>
+
+  <dialog id="workbench" aria-labelledby="workbench-title">
+    <p class="chapter">Станция Харви</p>
+    <h2 id="workbench-title">Верстак</h2>
+    <p id="workbench-resources" class="dialog-detail"></p>
+    <div class="recipe-list">
+      <button type="button" data-recipe="speed"><strong>Ускоренные приводы</strong><span>Скорость +50% · металл 2, электроника 1</span></button>
+      <button type="button" data-recipe="battery"><strong>Дополнительный аккумулятор</strong><span>Ёмкость +50% · металл 1, электроника 1, элемент 1</span></button>
+      <button type="button" data-recipe="repair"><strong>Ремонт шести ног</strong><span>Восстановить опору · металл 1</span></button>
+    </div>
+    <p id="workbench-status" class="dialog-detail" role="status">Выбери модуль или ремонт.</p>
+    <div class="dialog-actions"><button id="close-workbench" type="button">Вернуться в мир</button></div>
+  </dialog>
+
+  <noscript>Для игры нужен JavaScript.</noscript>
+  <script src="../визуализация/lib/three.min.js"></script>
+  <script src="../визуализация/lib/harvey_mini_meshes.js"></script>
+  <script src="core.js"></script>
+  <script src="robot.js"></script>
+  <script src="world.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

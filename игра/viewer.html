@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172123">
+  <title>Харви — 3D-модель</title>
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <main id="stage" aria-label="Интерактивная модель робота Харви"></main>
+  <header>
+    <p>Компакт мини · масштаб 1:1</p>
+    <h1>Харви</h1>
+    <span>114 × 88 × 39 мм корпус · 28 суставов · 893 г</span>
+  </header>
+  <nav aria-label="Вид модели">
+    <button type="button" data-view="hero">Передний ракурс</button>
+    <button type="button" data-view="side">Сбоку</button>
+    <button type="button" data-view="top">Сверху</button>
+    <button type="button" id="gait" aria-pressed="false">Включить походку</button>
+  </nav>
+  <p class="hint">Вращение — мышь или палец · масштаб — колесо или щипок</p>
+  <script src="../визуализация/lib/three.min.js"></script>
+  <script src="../визуализация/lib/OrbitControls.js"></script>
+  <script src="../визуализация/lib/harvey_mini_meshes.js"></script>
+  <script src="robot.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>
